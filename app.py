@@ -83,7 +83,7 @@ class TemplateMatchingDemo:
 
         image = cv2.imread(file_path)
         if image is None:
-            messagebox.showerror("Loi", "Khong doc duoc anh. Vui long thu file khac.")
+            messagebox.showerror("Error", "Cannot read image. Please try another file.")
             return
 
         self.image_path = Path(file_path)
