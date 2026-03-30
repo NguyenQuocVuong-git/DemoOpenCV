@@ -97,14 +97,14 @@ class TemplateMatchingDemo:
             return
 
         working_image = self.original_image.copy()
-        window_name = "Chon vung mau roi nhan ENTER hoac SPACE"
+        window_name = "Enter"
 
         roi = cv2.selectROI(window_name, working_image, showCrosshair=True, fromCenter=False)
         cv2.destroyWindow(window_name)
 
         x, y, w, h = map(int, roi)
         if w == 0 or h == 0:
-            self.result_var.set("Ket qua: Ban chua chon vung mau.")
+            self.result_var.set("Result: You haven't selected an area.")
             return
 
         template = working_image[y : y + h, x : x + w]
@@ -119,7 +119,7 @@ class TemplateMatchingDemo:
         cv2.rectangle(preview, top_left, bottom_right, (0, 255, 0), 2)
         cv2.putText(
             preview,
-            f"Toa do: {top_left}",
+            f"Coordinates: {top_left}",
             (10, 30),
             cv2.FONT_HERSHEY_SIMPLEX,
             0.8,
@@ -128,14 +128,14 @@ class TemplateMatchingDemo:
             cv2.LINE_AA,
         )
 
-        result_window = "Ket qua match - Nhan phim bat ky de dong"
+        result_window = "Result - Press any key to close"
         cv2.imshow(result_window, preview)
         cv2.waitKey(0)
         cv2.destroyWindow(result_window)
 
         self.result_var.set(
-            "Ket qua: "
-            f"Toa do={top_left}, bottom_right={bottom_right}, "
+            "Result: "
+            f"Coordinates={top_left}, bottom_right={bottom_right}, "
             f"center={center}"
         )
 
